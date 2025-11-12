@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEM Formula Flashcards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #8e44ad 0%, #3498db 100%);
+            --secondary-gradient: linear-gradient(135deg, #3498db 0%, #8e44ad 100%);
+            --mth-color: #e74c3c;
+            --phy101-color: #2ecc71;
+            --phy103-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #2c3e50;
+            --shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: var(--primary-gradient);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .logo-icon:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #e0f7fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 6px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: var(--transition);
+        }
+
+        nav a:hover:before {
+            width: 100%;
+        }
+
+        /* Main Content */
+        main {
+            padding: 3rem 0;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(10px);
+        }
+
+        .welcome-section h2 {
+            color: var(--dark-color);
+            margin-bottom: 1.5rem;
+            font-size: 2.2rem;
+            background: linear-gradient(to right, #8e44ad, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-section p {
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Subject Cards */
+        .subjects-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: white;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 3rem;
+        }
+
+        .subject-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subject-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            z-index: 2;
+        }
+
+        .mth-card:before {
+            background: var(--mth-color);
+        }
+
+        .phy101-card:before {
+            background: var(--phy101-color);
+        }
+
+        .phy103-card:before {
+            background: var(--phy103-color);
+        }
+
+        .subject-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .subject-header {
+            padding: 1.5rem;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subject-header:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        .mth-header {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+        }
+
+        .phy101-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .phy103-header {
+            background: linear-gradient(135deg, #f39c12, #d35400);
+        }
+
+        .subject-content {
+            padding: 1.8rem;
+        }
+
+        .subject-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--dark-color);
+            font-size: 1.4rem;
+        }
+
+        .subject-content p {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .subject-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 1.5rem;
+        }
+
+        .test-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            text-align: center;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-mth {
+            background: linear-gradient(135deg, #e74c3c, #e67e22);
+        }
+
+        .btn-phy101 {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+
+        .btn-phy103 {
+            background: linear-gradient(135deg, #f39c12, #d35400);
+        }
+
+        /* Flashcard Section */
+        .flashcards-section {
+            display: none;
+            margin-bottom: 3rem;
+        }
+
+        .flashcards-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .flashcards-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .flashcards-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .flashcards-counter {
+            font-size: 1.1rem;
+            color: var(--dark-color);
+        }
+
+        .flashcards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 2rem;
+        }
+
+        .flashcard {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+            height: 250px;
+            perspective: 1000px;
+            position: relative;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .flashcard-front {
+            background: white;
+            color: var(--dark-color);
+        }
+
+        .flashcard-back {
+            background: #f8f9fa;
+            color: var(--dark-color);
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-formula {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .flashcard-description {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .flashcard-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .tag-mth {
+            background: rgba(231, 76, 60, 0.2);
+            color: var(--mth-color);
+        }
+
+        .tag-phy101 {
+            background: rgba(46, 204, 113, 0.2);
+            color: var(--phy101-color);
+        }
+
+        .tag-phy103 {
+            background: rgba(243, 156, 18, 0.2);
+            color: var(--phy103-color);
+        }
+
+        .flashcard-hint {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .designer-credit {
+            margin-top: 1.5rem;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .designer-credit a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .designer-credit a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .subjects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flashcards-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .flashcards-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Calculation-themed Floating Background */
+        .calculations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .calculation {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.2);
+            font-size: 24px;
+            font-family: 'Courier New', monospace;
+            font-weight: bold;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Math and Physics specific styling */
+        .math-notation {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        .formula {
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: 'Times New Roman', serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Calculation-themed Floating Background -->
+    <div class="calculations" id="calculations"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="https://wa.me/qr/5XXPE2NTKQGSO1" class="logo-icon" target="_blank">&lt;KenStack/&gt;</a>
+                <h1>STEM Formula Flashcards</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="#subjects"><i class="fas fa-book"></i> Subjects</a></li>
+                    <li><a href="#flashcards"><i class="fas fa-layer-group"></i> Flashcards</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="home" class="welcome-section">
+            <h2>Welcome to STEM Formula Flashcards</h2>
+            <p>This platform provides comprehensive formula flashcards for <span class="highlight">MTH 101</span>, <span class="highlight">PHY 101</span>, and <span class="highlight">PHY 103</span>. Study important formulas, definitions, and concepts with interactive flashcards.</p>
+            <p><strong>50 Flashcards for Each Subject</strong></p>
+            <a href="#subjects" class="btn"><i class="fas fa-play-circle"></i> Get Started</a>
+        </section>
+
+        <section id="subjects" class="subjects-section">
+            <h2 class="section-title">Available Subjects</h2>
+            <div class="subjects-grid">
+                <!-- MTH 101 Card -->
+                <div class="subject-card mth-card">
+                    <div class="subject-header mth-header">
+                        <h2>MTH 101</h2>
+                        <p>Mathematics</p>
+                    </div>
+                    <div class="subject-content">
+                        <h3>Elementary Mathematics</h3>
+                        <p>Study important formulas for set theory, algebra, trigonometry, and mathematical induction with our comprehensive flashcards.</p>
+                        <div class="subject-stats">
+                            <span><i class="fas fa-layer-group"></i> Flashcards: 50</span>
+                            <span><i class="fas fa-book"></i> Topics: 9</span>
+                        </div>
+                        <button class="btn btn-mth start-flashcards" data-subject="mth"><i class="fas fa-calculator"></i> Study Flashcards</button>
+                    </div>
+                </div>
+
+                <!-- PHY 101 Card -->
+                <div class="subject-card phy101-card">
+                    <div class="subject-header phy101-header">
+                        <h2>PHY 101</h2>
+                        <p>General Physics</p>
+                    </div>
+                    <div class="subject-content">
+                        <h3>General Physics I</h3>
+                        <p>Study important formulas for mechanics, kinematics, dynamics, and energy with our comprehensive flashcards.</p>
+                        <div class="subject-stats">
+                            <span><i class="fas fa-layer-group"></i> Flashcards: 50</span>
+                            <span><i class="fas fa-book"></i> Topics: 9</span>
+                        </div>
+                        <button class="btn btn-phy101 start-flashcards" data-subject="phy101"><i class="fas fa-atom"></i> Study Flashcards</button>
+                    </div>
+                </div>
+
+                <!-- PHY 103 Card -->
+                <div class="subject-card phy103-card">
+                    <div class="subject-header phy103-header">
+                        <h2>PHY 103</h2>
+                        <p>General Physics</p>
+                    </div>
+                    <div class="subject-content">
+                        <h3>General Physics II</h3>
+                        <p>Study important formulas for thermodynamics, properties of matter, and fluid mechanics with our comprehensive flashcards.</p>
+                        <div class="subject-stats">
+                            <span><i class="fas fa-layer-group"></i> Flashcards: 50</span>
+                            <span><i class="fas fa-book"></i> Topics: 11</span>
+                        </div>
+                        <button class="btn btn-phy103 start-flashcards" data-subject="phy103"><i class="fas fa-temperature-high"></i> Study Flashcards</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flashcards Section -->
+        <section id="flashcards" class="flashcards-section">
+            <div class="flashcards-header">
+                <div class="flashcards-title" id="flashcards-title">MTH 101 Flashcards</div>
+                <div class="flashcards-controls">
+                    <div class="flashcards-counter" id="flashcards-counter">Card 1 of 50</div>
+                    <button class="btn" id="prev-card"><i class="fas fa-arrow-left"></i> Previous</button>
+                    <button class="btn" id="next-card">Next <i class="fas fa-arrow-right"></i></button>
+                    <button class="btn" id="shuffle-cards"><i class="fas fa-random"></i> Shuffle</button>
+                    <button class="btn" id="back-to-subjects"><i class="fas fa-book"></i> Subjects</button>
+                </div>
+            </div>
+
+            <div class="flashcards-container" id="flashcards-container">
+                <!-- Flashcards will be populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>STEM Formula Flashcards - Comprehensive Preparation for Your Exams</p>
+            <div class="designer-credit">
+                Page designed by <a href="https://wa.me/qr/5XXPE2NTKQGSO1" target="_blank">&lt;KenStack/&gt;</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create calculation-themed floating elements
+        function createCalculations() {
+            const calculationsContainer = document.getElementById('calculations');
+            const calculationCount = 25;
+            const mathSymbols = ['∫', '∑', '∂', 'Δ', '∇', '√', '∞', 'π', 'θ', 'α', 'β', 'γ', 'λ', 'μ', 'σ', 'τ', 'φ', 'ω', '×', '÷', '±', '≤', '≥', '≠', '≈', '≡', '∈', '∉', '⊂', '⊃', '∪', '∩', '∀', '∃', '∴', '∵', '∝', '⇒', '⇔'];
+            
+            for (let i = 0; i < calculationCount; i++) {
+                const calculation = document.createElement('div');
+                calculation.classList.add('calculation');
+                
+                // Random math symbol or formula
+                const symbol = mathSymbols[Math.floor(Math.random() * mathSymbols.length)];
+                calculation.textContent = symbol;
+                
+                // Random position
+                calculation.style.left = `${Math.random() * 100}%`;
+                calculation.style.top = `${Math.random() * 100}%`;
+                
+                // Random animation duration and delay
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                calculation.style.animationDuration = `${duration}s`;
+                calculation.style.animationDelay = `${delay}s`;
+                
+                // Random size
+                const size = Math.random() * 20 + 15;
+                calculation.style.fontSize = `${size}px`;
+                
+                calculationsContainer.appendChild(calculation);
+            }
+        }
+
+        // Call the function to create calculations
+        createCalculations();
+
+        // Flashcard data for each subject (50 flashcards each)
+        const flashcardData = {
+            mth: [
+                {
+                    id: 1,
+                    formula: "A ∪ B = {x | x ∈ A or x ∈ B}",
+                    description: "Union of sets A and B contains all elements that are in A, in B, or in both.",
+                    tag: "mth"
+                },
+                {
+                    id: 2,
+                    formula: "A ∩ B = {x | x ∈ A and x ∈ B}",
+                    description: "Intersection of sets A and B contains only elements that are in both A and B.",
+                    tag: "mth"
+                },
+                {
+                    id: 3,
+                    formula: "A - B = {x | x ∈ A and x ∉ B}",
+                    description: "Difference of sets A and B contains elements that are in A but not in B.",
+                    tag: "mth"
+                },
+                {
+                    id: 4,
+                    formula: "A ⊆ B if ∀x, x ∈ A ⇒ x ∈ B",
+                    description: "A is a subset of B if every element of A is also an element of B.",
+                    tag: "mth"
+                },
+                {
+                    id: 5,
+                    formula: "|A ∪ B| = |A| + |B| - |A ∩ B|",
+                    description: "Inclusion-Exclusion Principle for two sets.",
+                    tag: "mth"
+                },
+                {
+                    id: 6,
+                    formula: "n! = n × (n-1) × ... × 2 × 1",
+                    description: "Factorial of a non-negative integer n.",
+                    tag: "mth"
+                },
+                {
+                    id: 7,
+                    formula: "C(n, r) = n! / (r!(n-r)!)",
+                    description: "Combination formula for choosing r items from n items.",
+                    tag: "mth"
+                },
+                {
+                    id: 8,
+                    formula: "P(n, r) = n! / (n-r)!",
+                    description: "Permutation formula for arranging r items from n items.",
+                    tag: "mth"
+                },
+                {
+                    id: 9,
+                    formula: "(a + b)² = a² + 2ab + b²",
+                    description: "Square of a binomial sum.",
+                    tag: "mth"
+                },
+                {
+                    id: 10,
+                    formula: "(a - b)² = a² - 2ab + b²",
+                    description: "Square of a binomial difference.",
+                    tag: "mth"
+                },
+                {
+                    id: 11,
+                    formula: "a² - b² = (a + b)(a - b)",
+                    description: "Difference of squares factorization.",
+                    tag: "mth"
+                },
+                {
+                    id: 12,
+                    formula: "x = [-b ± √(b² - 4ac)] / (2a)",
+                    description: "Quadratic formula for solving ax² + bx + c = 0.",
+                    tag: "mth"
+                },
+                {
+                    id: 13,
+                    formula: "sin²θ + cos²θ = 1",
+                    description: "Pythagorean trigonometric identity.",
+                    tag: "mth"
+                },
+                {
+                    id: 14,
+                    formula: "1 + tan²θ = sec²θ",
+                    description: "Pythagorean identity relating tangent and secant.",
+                    tag: "mth"
+                },
+                {
+                    id: 15,
+                    formula: "1 + cot²θ = csc²θ",
+                    description: "Pythagorean identity relating cotangent and cosecant.",
+                    tag: "mth"
+                },
+                {
+                    id: 16,
+                    formula: "sin(A ± B) = sinA cosB ± cosA sinB",
+                    description: "Sine of sum or difference of two angles.",
+                    tag: "mth"
+                },
+                {
+                    id: 17,
+                    formula: "cos(A ± B) = cosA cosB ∓ sinA sinB",
+                    description: "Cosine of sum or difference of two angles.",
+                    tag: "mth"
+                },
+                {
+                    id: 18,
+                    formula: "tan(A ± B) = (tanA ± tanB) / (1 ∓ tanA tanB)",
+                    description: "Tangent of sum or difference of two angles.",
+                    tag: "mth"
+                },
+                {
+                    id: 19,
+                    formula: "sin(2θ) = 2 sinθ cosθ",
+                    description: "Double-angle formula for sine.",
+                    tag: "mth"
+                },
+                {
+                    id: 20,
+                    formula: "cos(2θ) = cos²θ - sin²θ",
+                    description: "Double-angle formula for cosine.",
+                    tag: "mth"
+                },
+                {
+                    id: 21,
+                    formula: "e^(iθ) = cosθ + i sinθ",
+                    description: "Euler's formula relating complex exponentials and trigonometry.",
+                    tag: "mth"
+                },
+                {
+                    id: 22,
+                    formula: "z = r(cosθ + i sinθ)",
+                    description: "Polar form of a complex number.",
+                    tag: "mth"
+                },
+                {
+                    id: 23,
+                    formula: "(a + bi)(c + di) = (ac - bd) + (ad + bc)i",
+                    description: "Multiplication of complex numbers.",
+                    tag: "mth"
+                },
+                {
+                    id: 24,
+                    formula: "|z| = √(a² + b²)",
+                    description: "Modulus (absolute value) of a complex number z = a + bi.",
+                    tag: "mth"
+                },
+                {
+                    id: 25,
+                    formula: "arg(z) = tan⁻¹(b/a)",
+                    description: "Argument (angle) of a complex number z = a + bi.",
+                    tag: "mth"
+                },
+                {
+                    id: 26,
+                    formula: "z₁ × z₂ = r₁r₂[cos(θ₁+θ₂) + i sin(θ₁+θ₂)]",
+                    description: "Multiplication of complex numbers in polar form.",
+                    tag: "mth"
+                },
+                {
+                    id: 27,
+                    formula: "z₁ / z₂ = (r₁/r₂)[cos(θ₁-θ₂) + i sin(θ₁-θ₂)]",
+                    description: "Division of complex numbers in polar form.",
+                    tag: "mth"
+                },
+                {
+                    id: 28,
+                    formula: "zⁿ = rⁿ[cos(nθ) + i sin(nθ)]",
+                    description: "De Moivre's Theorem for powers of complex numbers.",
+                    tag: "mth"
+                },
+                {
+                    id: 29,
+                    formula: "z^(1/n) = r^(1/n)[cos((θ+2πk)/n) + i sin((θ+2πk)/n)]",
+                    description: "De Moivre's Theorem for roots of complex numbers.",
+                    tag: "mth"
+                },
+                {
+                    id: 30,
+                    formula: "180° = π radians",
+                    description: "Conversion between degrees and radians.",
+                    tag: "mth"
+                },
+                {
+                    id: 31,
+                    formula: "s = rθ",
+                    description: "Arc length formula where s is arc length, r is radius, θ is angle in radians.",
+                    tag: "mth"
+                },
+                {
+                    id: 32,
+                    formula: "A = (1/2)r²θ",
+                    description: "Area of a circular sector.",
+                    tag: "mth"
+                },
+                {
+                    id: 33,
+                    formula: "sinθ = opposite/hypotenuse",
+                    description: "Definition of sine in a right triangle.",
+                    tag: "mth"
+                },
+                {
+                    id: 34,
+                    formula: "cosθ = adjacent/hypotenuse",
+                    description: "Definition of cosine in a right triangle.",
+                    tag: "mth"
+                },
+                {
+                    id: 35,
+                    formula: "tanθ = opposite/adjacent",
+                    description: "Definition of tangent in a right triangle.",
+                    tag: "mth"
+                },
+                {
+                    id: 36,
+                    formula: "cscθ = 1/sinθ",
+                    description: "Definition of cosecant.",
+                    tag: "mth"
+                },
+                {
+                    id: 37,
+                    formula: "secθ = 1/cosθ",
+                    description: "Definition of secant.",
+                    tag: "mth"
+                },
+                {
+                    id: 38,
+                    formula: "cotθ = 1/tanθ",
+                    description: "Definition of cotangent.",
+                    tag: "mth"
+                },
+                {
+                    id: 39,
+                    formula: "sin(-θ) = -sinθ",
+                    description: "Odd function property of sine.",
+                    tag: "mth"
+                },
+                {
+                    id: 40,
+                    formula: "cos(-θ) = cosθ",
+                    description: "Even function property of cosine.",
+                    tag: "mth"
+                },
+                {
+                    id: 41,
+                    formula: "tan(-θ) = -tanθ",
+                    description: "Odd function property of tangent.",
+                    tag: "mth"
+                },
+                {
+                    id: 42,
+                    formula: "sin(π/2 - θ) = cosθ",
+                    description: "Cofunction identity for sine and cosine.",
+                    tag: "mth"
+                },
+                {
+                    id: 43,
+                    formula: "cos(π/2 - θ) = sinθ",
+                    description: "Cofunction identity for cosine and sine.",
+                    tag: "mth"
+                },
+                {
+                    id: 44,
+                    formula: "tan(π/2 - θ) = cotθ",
+                    description: "Cofunction identity for tangent and cotangent.",
+                    tag: "mth"
+                },
+                {
+                    id: 45,
+                    formula: "sin(π - θ) = sinθ",
+                    description: "Supplementary angle identity for sine.",
+                    tag: "mth"
+                },
+                {
+                    id: 46,
+                    formula: "cos(π - θ) = -cosθ",
+                    description: "Supplementary angle identity for cosine.",
+                    tag: "mth"
+                },
+                {
+                    id: 47,
+                    formula: "tan(π - θ) = -tanθ",
+                    description: "Supplementary angle identity for tangent.",
+                    tag: "mth"
+                },
+                {
+                    id: 48,
+                    formula: "sin(π + θ) = -sinθ",
+                    description: "Angle addition identity for sine.",
+                    tag: "mth"
+                },
+                {
+                    id: 49,
+                    formula: "cos(π + θ) = -cosθ",
+                    description: "Angle addition identity for cosine.",
+                    tag: "mth"
+                },
+                {
+                    id: 50,
+                    formula: "tan(π + θ) = tanθ",
+                    description: "Angle addition identity for tangent.",
+                    tag: "mth"
+                }
+            ],
+            phy101: [
+                {
+                    id: 1,
+                    formula: "v = Δx / Δt",
+                    description: "Average velocity equals displacement divided by time interval.",
+                    tag: "phy101"
+                },
+                {
+                    id: 2,
+                    formula: "a = Δv / Δt",
+                    description: "Average acceleration equals change in velocity divided by time interval.",
+                    tag: "phy101"
+                },
+                {
+                    id: 3,
+                    formula: "v = u + at",
+                    description: "Final velocity equals initial velocity plus acceleration times time.",
+                    tag: "phy101"
+                },
+                {
+                    id: 4,
+                    formula: "s = ut + (1/2)at²",
+                    description: "Displacement equals initial velocity times time plus half acceleration times time squared.",
+                    tag: "phy101"
+                },
+                {
+                    id: 5,
+                    formula: "v² = u² + 2as",
+                    description: "Final velocity squared equals initial velocity squared plus two times acceleration times displacement.",
+                    tag: "phy101"
+                },
+                {
+                    id: 6,
+                    formula: "F = ma",
+                    description: "Newton's Second Law: Force equals mass times acceleration.",
+                    tag: "phy101"
+                },
+                {
+                    id: 7,
+                    formula: "F₁₂ = -F₂₁",
+                    description: "Newton's Third Law: For every action, there is an equal and opposite reaction.",
+                    tag: "phy101"
+                },
+                {
+                    id: 8,
+                    formula: "p = mv",
+                    description: "Momentum equals mass times velocity.",
+                    tag: "phy101"
+                },
+                {
+                    id: 9,
+                    formula: "F = Δp / Δt",
+                    description: "Force equals change in momentum divided by time interval.",
+                    tag: "phy101"
+                },
+                {
+                    id: 10,
+                    formula: "W = F · d",
+                    description: "Work equals force dot displacement.",
+                    tag: "phy101"
+                },
+                {
+                    id: 11,
+                    formula: "KE = (1/2)mv²",
+                    description: "Kinetic energy equals one-half mass times velocity squared.",
+                    tag: "phy101"
+                },
+                {
+                    id: 12,
+                    formula: "PE = mgh",
+                    description: "Gravitational potential energy equals mass times gravity times height.",
+                    tag: "phy101"
+                },
+                {
+                    id: 13,
+                    formula: "P = W / t",
+                    description: "Power equals work divided by time.",
+                    tag: "phy101"
+                },
+                {
+                    id: 14,
+                    formula: "P = F · v",
+                    description: "Power equals force dot velocity.",
+                    tag: "phy101"
+                },
+                {
+                    id: 15,
+                    formula: "F_friction = μN",
+                    description: "Friction force equals coefficient of friction times normal force.",
+                    tag: "phy101"
+                },
+                {
+                    id: 16,
+                    formula: "F_spring = -kx",
+                    description: "Hooke's Law: Spring force equals negative spring constant times displacement.",
+                    tag: "phy101"
+                },
+                {
+                    id: 17,
+                    formula: "PE_spring = (1/2)kx²",
+                    description: "Elastic potential energy equals one-half spring constant times displacement squared.",
+                    tag: "phy101"
+                },
+                {
+                    id: 18,
+                    formula: "F_gravity = G(m₁m₂)/r²",
+                    description: "Newton's Law of Universal Gravitation.",
+                    tag: "phy101"
+                },
+                {
+                    id: 19,
+                    formula: "g = GM / r²",
+                    description: "Gravitational field strength.",
+                    tag: "phy101"
+                },
+                {
+                    id: 20,
+                    formula: "T = 2π√(L/g)",
+                    description: "Period of a simple pendulum.",
+                    tag: "phy101"
+                },
+                {
+                    id: 21,
+                    formula: "T = 2π√(m/k)",
+                    description: "Period of a mass-spring system.",
+                    tag: "phy101"
+                },
+                {
+                    id: 22,
+                    formula: "f = 1 / T",
+                    description: "Frequency equals one divided by period.",
+                    tag: "phy101"
+                },
+                {
+                    id: 23,
+                    formula: "ω = 2πf",
+                    description: "Angular frequency equals 2π times frequency.",
+                    tag: "phy101"
+                },
+                {
+                    id: 24,
+                    formula: "v = ωr",
+                    description: "Tangential velocity equals angular velocity times radius.",
+                    tag: "phy101"
+                },
+                {
+                    id: 25,
+                    formula: "a_c = v² / r",
+                    description: "Centripetal acceleration equals velocity squared divided by radius.",
+                    tag: "phy101"
+                },
+                {
+                    id: 26,
+                    formula: "F_c = mv² / r",
+                    description: "Centripetal force equals mass times velocity squared divided by radius.",
+                    tag: "phy101"
+                },
+                {
+                    id: 27,
+                    formula: "τ = r × F",
+                    description: "Torque equals position vector cross force.",
+                    tag: "phy101"
+                },
+                {
+                    id: 28,
+                    formula: "τ = Iα",
+                    description: "Torque equals moment of inertia times angular acceleration.",
+                    tag: "phy101"
+                },
+                {
+                    id: 29,
+                    formula: "L = Iω",
+                    description: "Angular momentum equals moment of inertia times angular velocity.",
+                    tag: "phy101"
+                },
+                {
+                    id: 30,
+                    formula: "I = Σmr²",
+                    description: "Moment of inertia equals sum of mass times radius squared for all particles.",
+                    tag: "phy101"
+                },
+                {
+                    id: 31,
+                    formula: "I_rod = (1/12)ML²",
+                    description: "Moment of inertia of a thin rod about its center.",
+                    tag: "phy101"
+                },
+                {
+                    id: 32,
+                    formula: "I_disk = (1/2)MR²",
+                    description: "Moment of inertia of a disk about its central axis.",
+                    tag: "phy101"
+                },
+                {
+                    id: 33,
+                    formula: "I_sphere = (2/5)MR²",
+                    description: "Moment of inertia of a solid sphere about its diameter.",
+                    tag: "phy101"
+                },
+                {
+                    id: 34,
+                    formula: "KE_rot = (1/2)Iω²",
+                    description: "Rotational kinetic energy equals one-half moment of inertia times angular velocity squared.",
+                    tag: "phy101"
+                },
+                {
+                    id: 35,
+                    formula: "x_cm = (Σmx) / M",
+                    description: "X-coordinate of center of mass.",
+                    tag: "phy101"
+                },
+                {
+                    id: 36,
+                    formula: "y_cm = (Σmy) / M",
+                    description: "Y-coordinate of center of mass.",
+                    tag: "phy101"
+                },
+                {
+                    id: 37,
+                    formula: "ρ = m / V",
+                    description: "Density equals mass divided by volume.",
+                    tag: "phy101"
+                },
+                {
+                    id: 38,
+                    formula: "P = F / A",
+                    description: "Pressure equals force divided by area.",
+                    tag: "phy101"
+                },
+                {
+                    id: 39,
+                    formula: "P = P₀ + ρgh",
+                    description: "Pressure at depth h in a fluid.",
+                    tag: "phy101"
+                },
+                {
+                    id: 40,
+                    formula: "F_buoyancy = ρVg",
+                    description: "Buoyant force equals density of fluid times volume displaced times gravity.",
+                    tag: "phy101"
+                },
+                {
+                    id: 41,
+                    formula: "A₁v₁ = A₂v₂",
+                    description: "Continuity equation for incompressible fluids.",
+                    tag: "phy101"
+                },
+                {
+                    id: 42,
+                    formula: "P + (1/2)ρv² + ρgh = constant",
+                    description: "Bernoulli's equation for fluid flow.",
+                    tag: "phy101"
+                },
+                {
+                    id: 43,
+                    formula: "η = (F/A) / (Δv/Δy)",
+                    description: "Viscosity coefficient.",
+                    tag: "phy101"
+                },
+                {
+                    id: 44,
+                    formula: "F = 6πηrv",
+                    description: "Stokes' Law for drag force on a sphere.",
+                    tag: "phy101"
+                },
+                {
+                    id: 45,
+                    formula: "v_terminal = (2r²g(ρ-ρ_f))/(9η)",
+                    description: "Terminal velocity of a falling sphere in a fluid.",
+                    tag: "phy101"
+                },
+                {
+                    id: 46,
+                    formula: "σ = F / A",
+                    description: "Stress equals force divided by area.",
+                    tag: "phy101"
+                },
+                {
+                    id: 47,
+                    formula: "ε = ΔL / L",
+                    description: "Strain equals change in length divided by original length.",
+                    tag: "phy101"
+                },
+                {
+                    id: 48,
+                    formula: "Y = σ / ε",
+                    description: "Young's modulus equals stress divided by strain.",
+                    tag: "phy101"
+                },
+                {
+                    id: 49,
+                    formula: "S = (F/A) / (Δx/h)",
+                    description: "Shear modulus.",
+                    tag: "phy101"
+                },
+                {
+                    id: 50,
+                    formula: "B = -ΔP / (ΔV/V)",
+                    description: "Bulk modulus.",
+                    tag: "phy101"
+                }
+            ],
+            phy103: [
+                {
+                    id: 1,
+                    formula: "ΔL = αL₀ΔT",
+                    description: "Linear thermal expansion.",
+                    tag: "phy103"
+                },
+                {
+                    id: 2,
+                    formula: "ΔV = βV₀ΔT",
+                    description: "Volume thermal expansion.",
+                    tag: "phy103"
+                },
+                {
+                    id: 3,
+                    formula: "β = 3α",
+                    description: "Relationship between volume and linear expansion coefficients.",
+                    tag: "phy103"
+                },
+                {
+                    id: 4,
+                    formula: "Q = mcΔT",
+                    description: "Heat required for temperature change.",
+                    tag: "phy103"
+                },
+                {
+                    id: 5,
+                    formula: "Q = mL",
+                    description: "Heat required for phase change.",
+                    tag: "phy103"
+                },
+                {
+                    id: 6,
+                    formula: "PV = nRT",
+                    description: "Ideal gas law.",
+                    tag: "phy103"
+                },
+                {
+                    id: 7,
+                    formula: "P₁V₁ = P₂V₂",
+                    description: "Boyle's Law (constant temperature).",
+                    tag: "phy103"
+                },
+                {
+                    id: 8,
+                    formula: "V₁/T₁ = V₂/T₂",
+                    description: "Charles's Law (constant pressure).",
+                    tag: "phy103"
+                },
+                {
+                    id: 9,
+                    formula: "P₁/T₁ = P₂/T₂",
+                    description: "Gay-Lussac's Law (constant volume).",
+                    tag: "phy103"
+                },
+                {
+                    id: 10,
+                    formula: "v_rms = √(3RT/M)",
+                    description: "Root mean square speed of gas molecules.",
+                    tag: "phy103"
+                },
+                {
+                    id: 11,
+                    formula: "KE_avg = (3/2)kT",
+                    description: "Average kinetic energy of gas molecules.",
+                    tag: "phy103"
+                },
+                {
+                    id: 12,
+                    formula: "λ = 1 / (√2 π d² n)",
+                    description: "Mean free path of gas molecules.",
+                    tag: "phy103"
+                },
+                {
+                    id: 13,
+                    formula: "ΔU = Q - W",
+                    description: "First Law of Thermodynamics.",
+                    tag: "phy103"
+                },
+                {
+                    id: 14,
+                    formula: "W = ∫P dV",
+                    description: "Work done in a thermodynamic process.",
+                    tag: "phy103"
+                },
+                {
+                    id: 15,
+                    formula: "C_v = (∂U/∂T)_v",
+                    description: "Heat capacity at constant volume.",
+                    tag: "phy103"
+                },
+                {
+                    id: 16,
+                    formula: "C_p = (∂H/∂T)_p",
+                    description: "Heat capacity at constant pressure.",
+                    tag: "phy103"
+                },
+                {
+                    id: 17,
+                    formula: "C_p - C_v = R",
+                    description: "Mayer's relation for ideal gases.",
+                    tag: "phy103"
+                },
+                {
+                    id: 18,
+                    formula: "γ = C_p / C_v",
+                    description: "Heat capacity ratio (adiabatic index).",
+                    tag: "phy103"
+                },
+                {
+                    id: 19,
+                    formula: "PV^γ = constant",
+                    description: "Adiabatic process for ideal gases.",
+                    tag: "phy103"
+                },
+                {
+                    id: 20,
+                    formula: "TV^(γ-1) = constant",
+                    description: "Adiabatic process in terms of temperature and volume.",
+                    tag: "phy103"
+                },
+                {
+                    id: 21,
+                    formula: "η = 1 - (T_c / T_h)",
+                    description: "Carnot efficiency.",
+                    tag: "phy103"
+                },
+                {
+                    id: 22,
+                    formula: "COP = Q_c / W",
+                    description: "Coefficient of performance for a refrigerator.",
+                    tag: "phy103"
+                },
+                {
+                    id: 23,
+                    formula: "ΔS = ∫(dQ_rev / T)",
+                    description: "Entropy change for a reversible process.",
+                    tag: "phy103"
+                },
+                {
+                    id: 24,
+                    formula: "ΔS = nR ln(V₂/V₁)",
+                    description: "Entropy change for isothermal expansion of ideal gas.",
+                    tag: "phy103"
+                },
+                {
+                    id: 25,
+                    formula: "ΔS = nC_v ln(T₂/T₁)",
+                    description: "Entropy change for constant volume process.",
+                    tag: "phy103"
+                },
+                {
+                    id: 26,
+                    formula: "ΔS = nC_p ln(T₂/T₁)",
+                    description: "Entropy change for constant pressure process.",
+                    tag: "phy103"
+                },
+                {
+                    id: 27,
+                    formula: "S = k ln W",
+                    description: "Boltzmann's entropy formula.",
+                    tag: "phy103"
+                },
+                {
+                    id: 28,
+                    formula: "F = U - TS",
+                    description: "Helmholtz free energy.",
+                    tag: "phy103"
+                },
+                {
+                    id: 29,
+                    formula: "G = H - TS",
+                    description: "Gibbs free energy.",
+                    tag: "phy103"
+                },
+                {
+                    id: 30,
+                    formula: "dU = TdS - PdV",
+                    description: "Fundamental thermodynamic relation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 31,
+                    formula: "dH = TdS + VdP",
+                    description: "Enthalpy differential.",
+                    tag: "phy103"
+                },
+                {
+                    id: 32,
+                    formula: "dF = -SdT - PdV",
+                    description: "Helmholtz free energy differential.",
+                    tag: "phy103"
+                },
+                {
+                    id: 33,
+                    formula: "dG = -SdT + VdP",
+                    description: "Gibbs free energy differential.",
+                    tag: "phy103"
+                },
+                {
+                    id: 34,
+                    formula: "(∂T/∂P)_S = (∂V/∂S)_P",
+                    description: "Maxwell relation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 35,
+                    formula: "(∂T/∂V)_S = -(∂P/∂S)_V",
+                    description: "Maxwell relation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 36,
+                    formula: "(∂S/∂V)_T = (∂P/∂T)_V",
+                    description: "Maxwell relation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 37,
+                    formula: "(∂S/∂P)_T = -(∂V/∂T)_P",
+                    description: "Maxwell relation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 38,
+                    formula: "κ_T = -1/V (∂V/∂P)_T",
+                    description: "Isothermal compressibility.",
+                    tag: "phy103"
+                },
+                {
+                    id: 39,
+                    formula: "α = 1/V (∂V/∂T)_P",
+                    description: "Volume expansion coefficient.",
+                    tag: "phy103"
+                },
+                {
+                    id: 40,
+                    formula: "C_p - C_v = TVα²/κ_T",
+                    description: "General relationship between heat capacities.",
+                    tag: "phy103"
+                },
+                {
+                    id: 41,
+                    formula: "μ_JT = (∂T/∂P)_H",
+                    description: "Joule-Thomson coefficient.",
+                    tag: "phy103"
+                },
+                {
+                    id: 42,
+                    formula: "Q = -kA (dT/dx)",
+                    description: "Fourier's Law of heat conduction.",
+                    tag: "phy103"
+                },
+                {
+                    id: 43,
+                    formula: "Q = hAΔT",
+                    description: "Newton's Law of cooling.",
+                    tag: "phy103"
+                },
+                {
+                    id: 44,
+                    formula: "Q = εσAT⁴",
+                    description: "Stefan-Boltzmann Law for radiation.",
+                    tag: "phy103"
+                },
+                {
+                    id: 45,
+                    formula: "λ_max T = b",
+                    description: "Wien's displacement law.",
+                    tag: "phy103"
+                },
+                {
+                    id: 46,
+                    formula: "E = hf",
+                    description: "Photon energy.",
+                    tag: "phy103"
+                },
+                {
+                    id: 47,
+                    formula: "p = h/λ",
+                    description: "Photon momentum.",
+                    tag: "phy103"
+                },
+                {
+                    id: 48,
+                    formula: "f' = f (v ± v_o)/(v ∓ v_s)",
+                    description: "Doppler effect for sound.",
+                    tag: "phy103"
+                },
+                {
+                    id: 49,
+                    formula: "β = 10 log(I/I₀)",
+                    description: "Sound intensity level in decibels.",
+                    tag: "phy103"
+                },
+                {
+                    id: 50,
+                    formula: "I = P / (4πr²)",
+                    description: "Intensity of a point source.",
+                    tag: "phy103"
+                }
+            ]
+        };
+
+        // Flashcard state management
+        let currentFlashcards = {
+            subject: null,
+            flashcards: [],
+            currentCardIndex: 0
+        };
+
+        // DOM elements
+        const subjectsSection = document.getElementById('subjects');
+        const flashcardsSection = document.getElementById('flashcards');
+        const flashcardsTitle = document.getElementById('flashcards-title');
+        const flashcardsCounter = document.getElementById('flashcards-counter');
+        const flashcardsContainer = document.getElementById('flashcards-container');
+        const prevCardBtn = document.getElementById('prev-card');
+        const nextCardBtn = document.getElementById('next-card');
+        const shuffleCardsBtn = document.getElementById('shuffle-cards');
+        const backToSubjectsBtn = document.getElementById('back-to-subjects');
+
+        // Event listeners for starting flashcards
+        document.querySelectorAll('.start-flashcards').forEach(button => {
+            button.addEventListener('click', function() {
+                const subject = this.getAttribute('data-subject');
+                startFlashcards(subject);
+            });
+        });
+
+        // Navigation buttons
+        prevCardBtn.addEventListener('click', showPreviousCard);
+        nextCardBtn.addEventListener('click', showNextCard);
+        shuffleCardsBtn.addEventListener('click', shuffleFlashcards);
+        backToSubjectsBtn.addEventListener('click', backToSubjects);
+
+        // Start flashcards for a subject
+        function startFlashcards(subject) {
+            currentFlashcards.subject = subject;
+            currentFlashcards.flashcards = [...flashcardData[subject]];
+            currentFlashcards.currentCardIndex = 0;
+
+            // Update UI
+            flashcardsTitle.textContent = getSubjectFullName(subject) + " Flashcards";
+            subjectsSection.style.display = 'none';
+            flashcardsSection.style.display = 'block';
+
+            // Scroll to flashcards
+            flashcardsSection.scrollIntoView({ behavior: 'smooth' });
+
+            showCurrentCard();
+        }
+
+        // Show current card
+        function showCurrentCard() {
+            // Update counter
+            flashcardsCounter.textContent = `Card ${currentFlashcards.currentCardIndex + 1} of ${currentFlashcards.flashcards.length}`;
+            
+            // Clear and populate flashcards
+            flashcardsContainer.innerHTML = '';
+            
+            const card = currentFlashcards.flashcards[currentFlashcards.currentCardIndex];
+            const flashcardElement = document.createElement('div');
+            flashcardElement.className = 'flashcard';
+            
+            flashcardElement.innerHTML = `
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                        <div class="flashcard-tag tag-${card.tag}">${getSubjectAbbr(card.tag)}</div>
+                        <div class="flashcard-formula">${card.formula}</div>
+                        <div class="flashcard-hint">Click to flip</div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-tag tag-${card.tag}">${getSubjectAbbr(card.tag)}</div>
+                        <div class="flashcard-description">${card.description}</div>
+                        <div class="flashcard-hint">Click to flip back</div>
+                    </div>
+                </div>
+            `;
+            
+            // Add click event to flip card
+            flashcardElement.addEventListener('click', function() {
+                this.classList.toggle('flipped');
+            });
+            
+            flashcardsContainer.appendChild(flashcardElement);
+            
+            // Update navigation buttons
+            prevCardBtn.disabled = currentFlashcards.currentCardIndex === 0;
+            nextCardBtn.disabled = currentFlashcards.currentCardIndex === currentFlashcards.flashcards.length - 1;
+        }
+
+        // Show previous card
+        function showPreviousCard() {
+            if (currentFlashcards.currentCardIndex > 0) {
+                currentFlashcards.currentCardIndex--;
+                showCurrentCard();
+            }
+        }
+
+        // Show next card
+        function showNextCard() {
+            if (currentFlashcards.currentCardIndex < currentFlashcards.flashcards.length - 1) {
+                currentFlashcards.currentCardIndex++;
+                showCurrentCard();
+            }
+        }
+
+        // Shuffle flashcards
+        function shuffleFlashcards() {
+            // Fisher-Yates shuffle algorithm
+            for (let i = currentFlashcards.flashcards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [currentFlashcards.flashcards[i], currentFlashcards.flashcards[j]] = [currentFlashcards.flashcards[j], currentFlashcards.flashcards[i]];
+            }
+            currentFlashcards.currentCardIndex = 0;
+            showCurrentCard();
+        }
+
+        // Back to subjects
+        function backToSubjects() {
+            flashcardsSection.style.display = 'none';
+            subjectsSection.style.display = 'block';
+            
+            // Scroll to subjects
+            subjectsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Helper function to get full subject name
+        function getSubjectFullName(subject) {
+            const names = {
+                mth: "MTH 101 - Elementary Mathematics",
+                phy101: "PHY 101 - General Physics I",
+                phy103: "PHY 103 - General Physics II"
+            };
+            return names[subject];
+        }
+
+        // Helper function to get subject abbreviation
+        function getSubjectAbbr(tag) {
+            const abbr = {
+                mth: "MTH",
+                phy101: "PHY101",
+                phy103: "PHY103"
+            };
+            return abbr[tag];
+        }
+    </script>
+</body>
+</html>
